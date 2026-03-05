@@ -1,6 +1,6 @@
 {
-    "ID": "SwapPrimaryLimbHotkey",
-    "Title": "Swap Primary Limb Hotkey",
+    "ID": "SwapPrimaryLimbHotkey_source",
+    "Title": "Swap Primary Limb Hotkey Source",
     "Author": "{{M sequence|Mr}}{{B sequence|Beast}}",
     "Description": "Provides a hotkey for swapping your primary hand.",
     "PreviewImage": "preview.png"
