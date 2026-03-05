@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<commands>
+    <command ID="Cmd_SPLH" DisplayText="Swap Primary Limb Forward" Category="QOL" Layer="Adventure" Auto="DownPass">
+       <keyboardBind Key="z" Set="default"/>
+    </command>
+    <command ID="Cmd_SPLHB" DisplayText="Swap Primary Limb Backward" Category="QOL" Layer="Adventure" Auto="DownPass">
+        <keyboardBind Key="v" Set="default"/>
+    </command>
+</commands>
