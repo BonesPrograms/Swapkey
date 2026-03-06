@@ -1,8 +1,0 @@
-{
-  "WorkshopId": 3654026709,
-  "Title": "Swap Primary Limb Hotkeys",
-  "Description": "Assign a hotkey in Options->QOL to swap between primary limbs with a keypress.\nDefault is z.\n\nUpdate: You can now cycle forward and backwards through your limbs. New hotkey in QOL. Default is b.",
-  "Tags": "Script, UX",
-  "Visibility": "2",
-  "ImagePath": "preview.png"
-}

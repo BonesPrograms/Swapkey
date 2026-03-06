@@ -4,6 +4,7 @@ using XRL.World.Parts;
 using XRL.World.Anatomy;
 using System.Collections.Generic;
 using System;
+using System.Linq;
 
 [PlayerMutator]
 public class SwapKeyNewGameMutator : IPlayerMutator
@@ -51,7 +52,7 @@ namespace XRL.World.Parts
                 var selected = NextHand();
                 Message(selected.Name, selected.GetWeapon()?.DisplayName);
             }
-            if (E.Command == CMDBCKWRD) 
+            if (E.Command == CMDBCKWRD)
             {
                 CheckCache();
                 var selected = LastHand();
@@ -86,36 +87,12 @@ namespace XRL.World.Parts
             selected.SetAsPreferredDefault(true);
             return selected;
         }
-
-        void UpdateCache(List<BodyPart> Parts, int count)
-        {
-            int index = 0;
-            Hands = new BodyPart[count];
-            for (int i = 0; i < Parts.Count; i++)
-            {
-                var part = Parts[i];
-                if (part?.Type == LIMB)
-                {
-                    Hands[index] = part;
-                    index++;
-                }
-                if (index >= Hands.Length)
-                    break;
-            }
-        }
-
         void CheckCache()
         {
-            int count = 0;
             List<BodyPart> Parts = ParentObject.Body.GetParts(false);
-            for (int i = 0; i < Parts.Count; i++)
-            {
-                var part = Parts[i];
-                if (part?.Type == LIMB)
-                    count++; 
-            }
-            if (count != Hands?.Length)
-                UpdateCache(Parts, count);
+            var hands = Parts.Where(x => x != null && x.Type == LIMB);
+            if (hands.Count() != Hands?.Length)
+                Hands = hands.ToArray();
         }
     }
 }
